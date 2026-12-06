@@ -2,13 +2,14 @@
 
 namespace Werdy\AdventOfCode2026;
 
+use Composer\Script\Event;
 use Illuminate\Support\Collection;
 
 require __DIR__.'/../vendor/autoload.php';
 
 class Solver
 {
-    public static function solve(\Composer\Script\Event $event): void
+    public static function solve(Event $event): void
     {
         $args = $event->getArguments();
 
