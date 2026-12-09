@@ -2,13 +2,15 @@
 
 namespace Werdy\AdventOfCode2026\Day04;
 
+
 use Exception;
+use Illuminate\Support\Collection;
 
 class Puzzle1
 {
     public function __invoke(string $fileName): int
     {
-        $input = file_get_contents(__DIR__.'/'.$fileName)
+        $input = file_get_contents(__DIR__ . '/' . $fileName)
             ?: throw new Exception('Failed to read input file.');
 
         return collect(explode("\n", trim($input)))
@@ -20,7 +22,7 @@ class Puzzle1
     {
         $length = strlen($barcode);
         var_dump($barcode, $length);
-
+        
         return collect(range(1, $length))
             ->first(
                 fn ($patternLength) => $this->isValidPattern(
@@ -56,17 +58,14 @@ class Puzzle1
     {
         $characters = collect(str_split($barcode));
 
-        $length = $characters->count();
-
         // Skúšame všetky možné dĺžky inštrukcií.
-        return collect(range(1, $length))
+        return collect(range(1, $characters->count()))
             ->first(function (int $period) use ($characters) {
 
                 // Rozdelíme znaky podľa pozície modulo period.
                 $groups = $characters->groupBy(
                     fn ($color, $index) => $index % $period
                 );
-
                 // Debug output for groups
                 // var_dump($groups);
                 // Každá skupina môže obsahovať
@@ -78,7 +77,8 @@ class Puzzle1
                         ->count() <= 1
                 );
             });
-    }
+    }    
+
 
     /**
      * Spočíta minimálny počet inštrukcií
@@ -87,7 +87,6 @@ class Puzzle1
     private function getTotalInstructions(string $input): int
     {
         var_dump($input);
-
         return collect(preg_split('/\R/', trim($input)))
             ->filter(fn ($barcode) => $barcode !== '')
             ->map(fn ($barcode) => $this->getMinimumInstructions($barcode))
