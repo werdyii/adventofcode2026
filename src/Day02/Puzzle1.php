@@ -23,7 +23,7 @@ class Puzzle1
                 return collect(str_split($program))
                     ->reduce(function (array $state, string $instruction) use ($colors) {
                         // var_dump($state, $instruction);
-                        
+
                         // Zisti index cieľovej farby
                         $target = $colors->search($instruction);
 

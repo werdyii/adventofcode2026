@@ -26,7 +26,7 @@ class Puzzle2
                     ->countBy()
                     ->union($counts)
                     ->sortKeys();
-                
+
                 $currentPosition = 0;
                 $totalDistance = 0;
 

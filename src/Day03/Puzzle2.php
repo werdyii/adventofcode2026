@@ -2,15 +2,14 @@
 
 namespace Werdy\AdventOfCode2026\Day03;
 
-
 use Exception;
 use Illuminate\Support\Collection;
-    
+
 class Puzzle2
 {
-    public function __invoke(string $fileName): String
+    public function __invoke(string $fileName): string
     {
-        $input = file_get_contents(__DIR__ . '/' . $fileName)
+        $input = file_get_contents(__DIR__.'/'.$fileName)
             ?: throw new Exception('Failed to read input file.');
 
         return collect(explode("\n\n", trim($input)))
@@ -45,7 +44,7 @@ class Puzzle2
     {
         return $trees->mapWithKeys(
             fn ($tree) => [
-                "{$tree['x']},{$tree['y']}" => true
+                "{$tree['x']},{$tree['y']}" => true,
             ]
         );
     }
@@ -107,4 +106,3 @@ class Puzzle2
         return intdiv($count, 4);
     }
 }
-
