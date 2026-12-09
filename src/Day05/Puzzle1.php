@@ -81,6 +81,7 @@ class Puzzle1
         int $maxPresses = 3
     ): Collection {
         $buttons = collect(preg_split('/\s+/', trim($buttons)))
+            // odstrániť hranaté zátvorky priamo pomocou trim() s maskou
             ->map(fn (string $button) => trim($button, '[]'))
             ->filter(fn (string $button) => $button !== '')
             ->values();
