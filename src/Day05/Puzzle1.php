@@ -64,7 +64,7 @@ class Puzzle1
         if (preg_match('/^\d+$/', $button)) {
             return (int) ($value === 0
                 ? $button
-                : $value . $button);
+                : $value.$button);
         }
 
         throw new InvalidArgumentException(
@@ -93,8 +93,7 @@ class Puzzle1
             $next = $frontier
                 ->flatMap(
                     fn (int $value) => $buttons->map(
-                        fn (string $button) =>
-                            $this->applyButton($value, $button)
+                        fn (string $button) => $this->applyButton($value, $button)
                     )
                 )
                 ->unique()

@@ -3,8 +3,8 @@
 namespace Werdy\AdventOfCode2026\Day05;
 
 use Exception;
-use InvalidArgumentException;
 use Illuminate\Support\Collection;
+use InvalidArgumentException;
 
 class Puzzle2
 {
@@ -37,30 +37,24 @@ class Puzzle2
         $result = match (true) {
 
             // Násobenie
-            preg_match('/^\*(\d+)$/', $button, $m) === 1
-                => $value * (int) $m[1],
+            preg_match('/^\*(\d+)$/', $button, $m) === 1 => $value * (int) $m[1],
 
             // Celočíselné delenie
-            preg_match('/^\/(\d+)$/', $button, $m) === 1
-                => intdiv($value, (int) $m[1]),
+            preg_match('/^\/(\d+)$/', $button, $m) === 1 => intdiv($value, (int) $m[1]),
 
             // Prevod do osmičkovej sústavy
-            $button === 'oct'
-                => (int) decoct($value),
+            $button === 'oct' => (int) decoct($value),
 
             // Odstránenie poslednej číslice
-            $button === 'bksp'
-                => intdiv($value, 10),
+            $button === 'bksp' => intdiv($value, 10),
 
             // Nahradenie číslice
-            preg_match('/^(\d)->(\d)$/', $button, $m) === 1
-                => (int) str_replace($m[1], $m[2], (string) $value),
+            preg_match('/^(\d)->(\d)$/', $button, $m) === 1 => (int) str_replace($m[1], $m[2], (string) $value),
 
             // Pripojenie číslice sprava
-            preg_match('/^\d$/', $button) === 1
-                => (int) ($value === 0
+            preg_match('/^\d$/', $button) === 1 => (int) ($value === 0
                     ? $button
-                    : $value . $button),
+                    : $value.$button),
 
             default => throw new InvalidArgumentException(
                 "Unknown button: {$button}"
@@ -72,7 +66,6 @@ class Puzzle2
             ? $result
             : $value;
     }
-
 
     /**
      * Nájde všetky dosiahnuteľné čísla.
@@ -100,15 +93,13 @@ class Puzzle2
             $next = $frontier
                 ->flatMap(
                     fn (int $value) => $buttons->map(
-                        fn (string $button) =>
-                            $this->applyButton($value, $button)
+                        fn (string $button) => $this->applyButton($value, $button)
                     )
                 )
                 ->unique()
                 // Ponecháme iba doposiaľ neobjavené hodnoty.
                 ->reject(
-                    fn (int $value) =>
-                        $reachable->containsStrict($value)
+                    fn (int $value) => $reachable->containsStrict($value)
                 )
                 ->values();
 
